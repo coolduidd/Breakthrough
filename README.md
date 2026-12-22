@@ -4,7 +4,20 @@
 
 > **MATURE 17+:** blood and gore, intense violence. This is the game's own age advisory, not an official rating.
 
-**Link:** https://github.com/coolduidd/Breakthrough
+## ▶ Play it
+
+**Download:** https://github.com/coolduidd/Breakthrough/releases/latest
+
+- **PC (Windows 10/11, 64-bit):**
+  1. Download `Breakthrough-Windows.zip`, unzip it, and run `Breakthrough.exe`.
+  2. With a PC VR headset (SteamVR, or a Quest through Link or Air Link) it starts in VR. Without a headset you play
+     with keyboard and mouse.
+- **Meta Quest (standalone):**
+  1. Turn on developer mode for your Quest.
+  2. Download `Breakthrough-Quest.apk` and install it with SideQuest (or `adb install Breakthrough-Quest.apk`).
+  3. Open it from **Library → Unknown Sources**.
+
+The repository is private, so the download only works for you and for people you invite to it.
 
 ---
 
