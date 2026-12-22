@@ -1,0 +1,93 @@
+# BREAKTHROUGH
+
+**A VR horror game where you crawl through a dark basement on your hands while a shapeshifter hunts you.**
+
+> **MATURE 17+:** blood and gore, intense violence. This is the game's own age advisory, not an official rating.
+
+**Link:** https://github.com/coolduidd/Breakthrough
+
+---
+
+## The game
+
+You wake up in a bright, tiled safe room at the top of a staircase. Down the stairs is a pitch-dark basement, and
+something is waiting down there.
+
+- **Move with your arms.** You have no legs. Push off the floor and walls with your hands to crawl, run, jump and climb.
+  Your flashlight is strapped to your right hand.
+- **The Shapeshifter.** A pale, legless thing that walks on its long arms. It hides as a **barrel or a crate**. It gives
+  itself away when you get too close or touch it. It also hears you slap things nearby, and sometimes it simply gets
+  tired of waiting. Then it chases you, shrieking.
+  - If it **catches you**, everything goes red and black, and you wake up back in the safe room.
+  - If it **loses you**, it searches, slinks off, and becomes a prop again somewhere new.
+- **The safe room.** Nothing can get you in the lobby behind the green **SAFE ROOM** sign. The monster won't follow
+  you in, won't hear you and won't catch you there.
+
+## Play together online
+
+Use the **room terminal** on the lobby wall. Touch its keys with your hand in VR, or look at a key and click without a
+headset.
+
+| Button | What it does |
+| --- | --- |
+| **PUBLIC** | Joins any open public room, or starts a new one |
+| **PRIVATE** | Makes a private room; its **code** shows on the screen, ready to share |
+| **JOIN** | Type a friend's room code on the keypad, then press JOIN |
+| **LEAVE** | Leave the room (if you're the host, the room ends) |
+| **MONSTER** | Become the monster yourself |
+
+- Up to **8 players** per room.
+- Every player is a furry, legless creature with their own fur colour.
+- Everyone sees the same monster and hears each other's footsteps (well, handsteps).
+
+### Be the monster
+
+Press **MONSTER** in a room and you *become* the Shapeshifter:
+
+- You see through its eyes, in the dark, with red monster vision.
+- You can turn into a prop and lie in wait.
+- When you grab a player you **rip off their arm, their head or their body**. Blood bursts out, the stumps spurt, and
+  blood splatters the floor and walls. They black out and wake up in the safe room.
+- You can never enter the safe room.
+
+## Controls
+
+| | VR headset | Keyboard and mouse |
+| --- | --- | --- |
+| Move | Push off surfaces with your hands | W A S D (Shift to sprint, Space to jump) |
+| Look / turn | Your head; right stick snap-turns | Mouse |
+| Flashlight | A button (right controller) | F |
+| Press terminal keys | Touch them with your hand | Look at a key, then click or press E |
+
+**As the monster:**
+
+| | VR headset | Keyboard and mouse |
+| --- | --- | --- |
+| Walk / run | Left stick (click it to run) | W A S D, Shift to run |
+| Turn | Right stick | Mouse |
+| Grab and rip | Grip or trigger, with a claw on a player | Click while looking at a player |
+| Shapeshift into a prop and back | A or X | Q |
+| Stop being the monster | Hold B or Y for a second | M |
+
+## Opening the project
+
+1. Install **Unity 6000.6.1f1** (Unity 6.6), with Android Build Support if you want to build for Meta Quest.
+2. Open this folder in Unity Hub. Unity rebuilds the `Library` folder the first time, which takes a few minutes.
+3. Open `Assets/Scenes/Basement.unity` and press **Play**. It works with a PC VR headset through OpenXR (SteamVR or
+   Meta Quest Link), and without one, on keyboard and mouse.
+
+- **Online rooms** use Unity Gaming Services (Multiplayer Services: Lobby and Relay) through the project's linked Unity
+  Cloud project.
+- **To test with two players on one PC**, activate the `Two Players` Multiplayer Play Mode scenario
+  (`Assets/Settings/PlayMode/Two Players.asset`) before pressing Play.
+
+How the networking works, and how it was tested, is in [NETWORKING.md](NETWORKING.md).
+
+## Built with
+
+- Unity 6.6, Universal Render Pipeline, OpenXR, Input System
+- Netcode for GameObjects 2.14, Unity Multiplayer Services 2.6 (Lobby and Relay), Multiplayer Play Mode
+- AI Navigation for the monster's pathfinding
+
+The models, textures, sounds and code are all original and were made for this project. The creature, the
+shapeshifter, the basement and the lobby were sculpted and generated procedurally.
