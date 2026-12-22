@@ -1,0 +1,15 @@
+# Files are stored exactly as Unity writes them (no line-ending conversion); binary assets are never diffed or merged.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tga binary
+*.psd binary
+*.exr binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.fbx binary
+*.asset merge=binary
+*.unity merge=binary
+*.prefab merge=binary
+*.mat merge=binary

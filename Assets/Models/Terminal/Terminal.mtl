@@ -1,0 +1,25 @@
+# Breakthrough - materials
+newmtl Metal
+Kd 0.22 0.24 0.22
+
+newmtl Face
+Kd 0.18 0.18 0.19
+
+newmtl Screen
+Kd 0 0 0
+
+newmtl CapGreen
+Kd 0.16 0.62 0.2
+
+newmtl CapAmber
+Kd 0.85 0.55 0.08
+
+newmtl CapBlue
+Kd 0.15 0.36 0.85
+
+newmtl CapRed
+Kd 0.75 0.1 0.08
+
+newmtl CapBlood
+Kd 0.38 0.02 0.05
+

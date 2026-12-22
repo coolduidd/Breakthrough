@@ -1,0 +1,37 @@
+# Breakthrough - materials
+newmtl LobbyWall
+Kd 0.8 0.8 0.8
+
+newmtl LobbyWainscot
+Kd 0.42 0.45 0.48
+
+newmtl LobbyFloor
+Kd 0.58 0.59 0.59
+
+newmtl LobbyCeiling
+Kd 0.86 0.86 0.84
+
+newmtl TableTop
+Kd 0.86 0.87 0.85
+
+newmtl BenchBlue
+Kd 0.1 0.3 0.72
+
+newmtl VendBody
+Kd 0.36 0.05 0.05
+
+newmtl LightPanel
+Kd 1 1 1
+
+newmtl Metal
+Kd 0.22 0.24 0.22
+
+newmtl Wood
+Kd 0.3 0.2 0.12
+
+newmtl VendFront
+Kd 1 1 1
+
+newmtl Sign
+Kd 0.3 1 0.45
+

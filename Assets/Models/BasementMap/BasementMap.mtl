@@ -1,0 +1,31 @@
+# Breakthrough - materials
+newmtl Brick
+Kd 0.3 0.3 0.29
+
+newmtl Tile
+Kd 0.6 0.6 0.58
+
+newmtl Concrete
+Kd 0.4 0.4 0.38
+
+newmtl Wood
+Kd 0.3 0.2 0.12
+
+newmtl Metal
+Kd 0.22 0.24 0.22
+
+newmtl LightPanel
+Kd 0.95 0.97 1
+
+newmtl LightOff
+Kd 0.32 0.32 0.3
+
+newmtl Glass
+Kd 0.42 0.47 0.38
+
+newmtl Bulb
+Kd 1 0.85 0.6
+
+newmtl LampRed
+Kd 0.9 0.08 0.05
+

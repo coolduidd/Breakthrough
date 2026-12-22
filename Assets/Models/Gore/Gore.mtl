@@ -1,0 +1,7 @@
+# Breakthrough - materials
+newmtl Flesh
+Kd 0.42 0.04 0.05
+
+newmtl Bone
+Kd 0.86 0.82 0.72
+

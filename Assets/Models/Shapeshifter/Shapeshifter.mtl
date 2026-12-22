@@ -1,0 +1,22 @@
+# Breakthrough - materials
+newmtl Flesh
+Kd 0.6 0.52 0.5
+
+newmtl Fur
+Kd 0.18 0.15 0.13
+
+newmtl Mouth
+Kd 0.24 0.03 0.035
+
+newmtl Eye
+Kd 0.01 0.01 0.01
+
+newmtl Bone
+Kd 0.74 0.69 0.56
+
+newmtl Pupil
+Kd 1 0.95 0.85
+
+newmtl Gum
+Kd 0.09 0.015 0.02
+

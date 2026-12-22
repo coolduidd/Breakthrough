@@ -1,0 +1,16 @@
+# Breakthrough - materials
+newmtl Fur
+Kd 0.3 0.24 0.2
+
+newmtl Skin
+Kd 0.24 0.2 0.19
+
+newmtl Eye
+Kd 0.02 0.02 0.02
+
+newmtl Glint
+Kd 1 1 1
+
+newmtl Nose
+Kd 0.1 0.08 0.07
+

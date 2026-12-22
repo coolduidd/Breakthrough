@@ -1,0 +1,22 @@
+# Breakthrough - materials
+newmtl Fur
+Kd 0.16 0.14 0.12
+
+newmtl Face
+Kd 0.68 0.64 0.57
+
+newmtl Skin
+Kd 0.24 0.22 0.22
+
+newmtl Socket
+Kd 0.03 0.02 0.02
+
+newmtl Mouth
+Kd 0.14 0.03 0.03
+
+newmtl Eye
+Kd 1 0.1 0.02
+
+newmtl Bone
+Kd 0.7 0.64 0.5
+

@@ -1,0 +1,7 @@
+# Breakthrough - materials
+newmtl Fur
+Kd 0.3 0.24 0.2
+
+newmtl Skin
+Kd 0.24 0.2 0.19
+
