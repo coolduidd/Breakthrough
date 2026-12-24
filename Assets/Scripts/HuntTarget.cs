@@ -29,7 +29,7 @@ namespace Breakthrough
         }
 
         public Transform Head => player.Head;
-        public bool IsCatchable => (catcher == null || !catcher.IsCaught) && !SafeZone.Contains(player.Head.position);
+        public bool IsCatchable => (catcher == null || !catcher.IsCaught) && !SafeZone.Contains(player.Head.position) && !ModFlags.GodMode;
         public ulong TargetId => ShapeshifterHunter.NoTarget;
 
         public void Catch(System.Action whileDark)

@@ -67,7 +67,7 @@ namespace Breakthrough
             if (on && !beam.enabled)
             {
                 dim = DimTarget();   // no bright flash when switching on facing a wall
-                beam.intensity = baseIntensity * dim;
+                beam.intensity = baseIntensity * dim * ModFlags.Flashlight;
             }
             beam.enabled = on;
         }
@@ -91,7 +91,7 @@ namespace Breakthrough
             if (beam.enabled)
             {
                 dim = Mathf.Lerp(dim, DimTarget(), 1f - Mathf.Exp(-10f * Time.deltaTime));
-                beam.intensity = baseIntensity * dim;
+                beam.intensity = baseIntensity * dim * ModFlags.Flashlight;
             }
         }
 
