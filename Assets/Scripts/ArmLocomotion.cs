@@ -362,19 +362,19 @@ namespace Breakthrough
                 time += timeSamples[k];
             }
             Vector3 v = time > 0f ? distance / time : Vector3.zero;
-            velocity = v.magnitude > minJumpSpeed ? Vector3.ClampMagnitude(v * jumpMultiplier, maxJumpSpeed) : v;
+            velocity = v.magnitude > minJumpSpeed ? Vector3.ClampMagnitude(v * jumpMultiplier * ModFlags.Jump, maxJumpSpeed * ModFlags.Jump) : v;
         }
 
         void Fall(float dt)
         {
-            velocity.y -= gravity * dt;
+            velocity.y -= gravity * ModFlags.Gravity * dt;
             if (grounded)
             {
                 float keep = Mathf.Exp(-groundFriction * dt);
                 velocity.x *= keep;
                 velocity.z *= keep;
             }
-            velocity = Vector3.ClampMagnitude(velocity, 20f);
+            velocity = Vector3.ClampMagnitude(velocity, 20f * Mathf.Max(1f, ModFlags.Jump));
         }
 
         void UpdateTurning(float dt)
@@ -536,11 +536,11 @@ namespace Breakthrough
         {
             Vector2 input = moveAction != null ? Vector2.ClampMagnitude(moveAction.ReadValue<Vector2>(), 1f) : Vector2.zero;
             bool sprint = sprintAction != null && sprintAction.IsPressed();
-            Vector3 wanted = (transform.right * input.x + transform.forward * input.y) * (sprint ? desktopSprintSpeed : desktopSpeed);
+            Vector3 wanted = (transform.right * input.x + transform.forward * input.y) * (sprint ? desktopSprintSpeed : desktopSpeed) * ModFlags.Speed;
             Vector3 flat = Vector3.Lerp(new Vector3(velocity.x, 0f, velocity.z), wanted, 1f - Mathf.Exp(-(grounded ? 12f : 2f) * dt));
             velocity = new Vector3(flat.x, velocity.y, flat.z);
-            if (grounded && jumpAction != null && jumpAction.WasPressedThisFrame()) { velocity.y = desktopJumpSpeed; grounded = false; }
-            velocity.y = grounded ? 0f : Mathf.Max(velocity.y - gravity * dt, -15f);
+            if (grounded && jumpAction != null && jumpAction.WasPressedThisFrame()) { velocity.y = desktopJumpSpeed * ModFlags.Jump; grounded = false; }
+            velocity.y = grounded ? 0f : Mathf.Max(velocity.y - gravity * ModFlags.Gravity * dt, -15f * Mathf.Max(1f, ModFlags.Jump));
 
             // The body is shortened by a step's height and a ground probe holds it up, so stairs work like a ramp.
             Vector3 headNow = head.position;

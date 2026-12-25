@@ -83,7 +83,7 @@ namespace Breakthrough
 
         // ------------------------------------------------------------------ the monster's view of this player (server)
 
-        public bool IsCatchable => IsSpawned && !isMonster.Value && Time.time >= caughtUntil && !SafeZone.Contains(head.position);
+        public bool IsCatchable => IsSpawned && !isMonster.Value && Time.time >= caughtUntil && !SafeZone.Contains(head.position) && !(IsOwner && ModFlags.GodMode);
         public ulong TargetId => OwnerClientId;
 
         public void Catch(System.Action whileDark)

@@ -122,8 +122,55 @@ namespace Breakthrough
         {
             bool nowAuthority = NetState.HasAuthority && !PlayerControlled;
             if (nowAuthority != authority) SetAuthority(nowAuthority);
-            if (authority) Think();
+            if (authority) ThinkUnlessFrozen();
             UpdateBreath();
+        }
+
+        // ------------------------------------------------------------------ mod panel hooks (see ModPanel)
+
+        bool modFrozen, modWasStopped;
+
+        // The mod panel's freeze switch stops the brain and the legs; unfreezing carries on where it was.
+        void ThinkUnlessFrozen()
+        {
+            bool agentReady = agent.enabled && agent.isOnNavMesh;
+            if (ModFlags.FreezeMonsters)
+            {
+                if (!modFrozen && agentReady)
+                {
+                    modFrozen = true;
+                    modWasStopped = agent.isStopped;
+                    agent.isStopped = true;
+                }
+                return;
+            }
+            if (modFrozen)
+            {
+                modFrozen = false;
+                if (agentReady) agent.isStopped = modWasStopped;
+            }
+            Think();
+        }
+
+        /// <summary>Mod panel: stop hiding and go after the nearest player now. False if it can't.</summary>
+        public bool ModHuntNow()
+        {
+            if (!authority || !isActiveAndEnabled || !agent.enabled || !agent.isOnNavMesh) return false;
+            if (state == State.Revealing || state == State.Hunting || state == State.Catching) return true;
+            GatherTargets();
+            var anyone = Nearest(false, float.MaxValue);
+            if (anyone == null) return false;
+            SetTarget(anyone);
+            Reveal();
+            return true;
+        }
+
+        /// <summary>Mod panel: jump straight to a spot on the NavMesh.</summary>
+        public void ModWarp(Vector3 point)
+        {
+            if (!authority) return;
+            if (agent.enabled) agent.Warp(point);
+            else transform.position = point;
         }
 
         // ------------------------------------------------------------------ who's in charge
@@ -285,7 +332,7 @@ namespace Breakthrough
                 agent.SetDestination(NavPoint(sees || unseen < 1.5f ? target.Head.position + Vector3.down * 0.85f : lastKnown));
             }
             // Each slap of its hands throws it forward, then it slows until the next.
-            agent.speed = huntSpeed * (1f - surge * 0.4f + surge * pull);
+            agent.speed = huntSpeed * ModFlags.MonsterSpeed * (1f - surge * 0.4f + surge * pull);
 
             bool blocked = (agent.hasPath && agent.pathStatus != NavMeshPathStatus.PathComplete) || (sees && flat < 1.6f && toTarget.y >= reach);
             unreachable = blocked ? unreachable + Time.deltaTime : Mathf.Max(0f, unreachable - Time.deltaTime);
@@ -297,7 +344,7 @@ namespace Breakthrough
         {
             SetState(State.Searching);
             agent.isStopped = false;
-            agent.speed = huntSpeed * 0.7f;
+            agent.speed = huntSpeed * ModFlags.MonsterSpeed * 0.7f;
             agent.SetDestination(NavPoint(lastKnown));
         }
 
@@ -320,7 +367,7 @@ namespace Breakthrough
             SetTarget(null);
             SetState(State.Relocating);
             agent.isStopped = false;
-            agent.speed = huntSpeed * 0.8f;
+            agent.speed = huntSpeed * ModFlags.MonsterSpeed * 0.8f;
             agent.SetDestination(FindHidingSpot());
         }
 

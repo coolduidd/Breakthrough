@@ -63,6 +63,29 @@ Press **MONSTER** in a room and you *become* the Shapeshifter:
   blood splatters the floor and walls. They black out and wake up in the safe room.
 - You can never enter the safe room.
 
+## Mod menu
+
+Breakthrough has a built-in mod menu you control from a phone or computer while you play.
+
+1. Start the game (Quest or PC). Make sure your phone or PC is on the **same Wi-Fi**.
+2. Look at the room terminal in the lobby. While you play solo, its middle line takes turns showing
+   **MODS ON YOUR WIFI:**, an address like **192.168.1.23:8977**, and **MOD PIN 1234**.
+   (On PC the address and PIN are also in the bottom-left corner of the window.)
+3. On your phone or PC, open `http://` plus that address in the browser (for example `http://192.168.1.23:8977`),
+   type the PIN and press CONNECT.
+
+| Section | Mods |
+| --- | --- |
+| Monsters | Spawn extra monsters (solo only, up to 6), remove them, HUNT ME NOW, BRING TO ME, freeze, monster speed |
+| You | God mode, teleport to the safe room or to the monster, super jump, gravity, walk speed (keyboard) |
+| World | Night vision, super flashlight, no fog |
+| Dupe | Copies the prop you point your flashlight at (crates, barrels and so on); dupes only show in your game |
+
+- The PIN changes every time the game starts, so only people who can see your terminal can use your mods.
+- In an online room, only the host can control the monster. God mode protects you when you play solo or host.
+- Some Wi-Fi networks (school, hotel or guest networks) block devices from talking to each other; then the panel can't connect.
+- The code is in `Assets/Scripts/ModPanel.cs`. It starts by itself, so no scene changes are needed.
+
 ## Controls
 
 | | VR headset | Keyboard and mouse |

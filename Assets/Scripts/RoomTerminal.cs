@@ -278,7 +278,7 @@ namespace Breakthrough
                     break;
                 default:
                     first = "PLAYING SOLO";
-                    second = rooms != null && rooms.Message.Length > 0 ? rooms.Message : "PICK A ROOM";
+                    second = rooms != null && rooms.Message.Length > 0 ? rooms.Message : (ModPanel.TerminalHint() ?? "PICK A ROOM");
                     break;
             }
             if (Time.time < noteUntil) second = note;
